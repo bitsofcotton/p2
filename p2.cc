@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <assert.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 #if defined(_OPENMP)
 #include <omp.h>
@@ -80,13 +81,6 @@ int main(int argc, const char* argv[]) {
     std::uniform_int_distribution<int> ud(0, 0x2000);
 #endif
     const char sw(argv[1][1]);
-/*
-#if defined(_ARCFOUR_)
-    if(3 < argc) hardenR<num_t, arc4random, 512>(std::atoi(argv[3]));
-#else
-    if(3 < argc) hardenR<num_t, random, 32>(std::atoi(argv[3]));
-#endif
-*/
     const bool jflip(argv[1][0] == 'R');
     while(std::getline(std::cin, s, '\n')) {
       SimpleVector<num_t> in(s2sv<num_t>(s));
@@ -127,15 +121,6 @@ int main(int argc, const char* argv[]) {
               break;
             }
 #endif
-/*
-            case '7':
-#if defined(_ARCFOUR_)
-              std::cout << in[0] * (jflip ? num_t(hardenR<num_t, arc4random, 512>() & 1 ? 1 : - 1) : fl(hardenR<num_t, arc4random, 512>(), 0x1000) );
-#else
-              std::cout << in[0] * (jflip ? num_t(hardenR<num_t, random, 32>() & 1 ? 1 : - 1) : fl(hardenR<num_t, random, 32>(), 0x1000) );
-#endif
-              break;
-*/
             default: goto usage;
           }
           if(! (i == in.size() - 1 && j == std::atoi(argv[2]) - 1))
